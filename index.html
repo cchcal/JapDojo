@@ -303,91 +303,146 @@
     // =========================================================
     // LEVEL 3 DATA: NUMBERS, DATES, WEEKDAYS, TIME, MONEY, COUNTERS
     // =========================================================
+    const L3_MATRIX_ROWS = [
+      [1, 'いち (ichi)', 'じゅう (jū)', 'ひゃく (hyaku)', 'せん (sen)', 'いちまん (ichiman)', false, false, false, false],
+      [2, 'に (ni)', 'にじゅう', 'にひゃく', 'にせん', 'にまん', false, false, false, false],
+      [3, 'さん (san)', 'さんじゅう', 'さんびゃく', 'さんぜん', 'さんまん', false, true, true, false],
+      [4, 'よん／し (yon/shi)', 'よんじゅう', 'よんひゃく', 'よんせん', 'よんまん', false, false, false, false],
+      [5, 'ご (go)', 'ごじゅう', 'ごひゃく', 'ごせん', 'ごまん', false, false, false, false],
+      [6, 'ろく (roku)', 'ろくじゅう', 'ろっぴゃく', 'ろくせん', 'ろくまん', false, true, false, false],
+      [7, 'なな／しち (nana/shichi)', 'ななじゅう', 'ななひゃく', 'ななせん', 'ななまん', false, false, false, false],
+      [8, 'はち (hachi)', 'はちじゅう', 'はっぴゃく', 'はっせん', 'はちまん', false, true, true, false],
+      [9, 'きゅう／く (kyū/ku)', 'きゅうじゅう', 'きゅうひゃく', 'きゅうせん', 'きゅうまん', false, false, false, false]
+    ];
+
+    const L3_479_TABLE = [
+      ['數數、價格、電話號碼', 'よん', 'なな', 'きゅう'],
+      ['月份（〜月）', 'しがつ（4月）', 'しちがつ（7月）', 'くがつ（9月）'],
+      ['幾點（〜時）', 'よじ（4時）', 'しちじ（7時）', 'くじ（9時）'],
+      ['年（〜年）', 'よねん（4年）', 'ななねん／しちねん', 'きゅうねん'],
+      ['人數（〜人）', 'よにん（4人）', 'しちにん／ななにん', 'きゅうにん／くにん'],
+      ['日期（〜日）', 'よっか（4日）', 'なのか（7日）', 'ここのか（9日）']
+    ];
+
+    const L3_MONEY_ROWS = [
+      ['4 円', '四円', 'よえん', '不念 よんえん（特殊！）', true],
+      ['5 円', '五円', 'ごえん', '常見硬幣（音同「御縁」）', false],
+      ['100 円', '百円', 'ひゃくえん', '100 前面不加「いち」', false],
+      ['300 円', '三百円', 'さんびゃくえん', '3 遇到百變濁音', true],
+      ['600 円', '六百円', 'ろっぴゃくえん', '6 遇到百促音化', true],
+      ['800 円', '八百円', 'はっぴゃくえん', '8 遇到百促音化', true],
+      ['1,000 円', '千円', 'せんえん', '1000 前面不加「いち」', false],
+      ['3,000 円', '三千円', 'さんぜんえん', '3 遇到千變濁音', true],
+      ['8,000 円', '八千円', 'はっせんえん', '8 遇到千促音化', true],
+      ['10,000 円', '一万円', 'いちまんえん', '萬要加「いち」', false],
+      ['100,000 円', '十万円', 'じゅうまんえん', '十萬＝10 個一萬', false],
+      ['1 億円', '一億円', 'いちおくえん', '億要加「いち」', false],
+      ['1 兆円', '一兆円', 'いっちょうえん', '1 兆會促音化', true]
+    ];
+
+    const L3_WEEKDAYS = [
+      ['星期日', '日曜日', 'にちようび', 'nichiyōbi'],
+      ['星期一', '月曜日', 'げつようび', 'getsuyōbi'],
+      ['星期二', '火曜日', 'かようび', 'kayōbi'],
+      ['星期三', '水曜日', 'すいようび', 'suiyōbi'],
+      ['星期四', '木曜日', 'もくようび', 'mokuyōbi'],
+      ['星期五', '金曜日', 'きんようび', 'kinyōbi'],
+      ['星期六', '土曜日', 'どようび', 'doyōbi'],
+      ['星期幾？', '何曜日ですか。', 'なんようびですか', 'nanyōbi desu ka']
+    ];
+
+    const L3_YEARS = [
+      ['1 年', '一年', 'いちねん', 'ichinen'], ['2 年', '二年', 'にねん', 'ninen'],
+      ['3 年', '三年', 'さんねん', 'sannen'], ['4 年', '四年', 'よねん（注意）', 'yonen'],
+      ['5 年', '五年', 'ごねん', 'gonen'], ['6 年', '六年', 'ろくねん', 'rokunen'],
+      ['7 年', '七年', 'ななねん／しちねん', 'nananen / shichinen'], ['8 年', '八年', 'はちねん', 'hachinen'],
+      ['9 年', '九年', 'きゅうねん', 'kyūnen'], ['10 年', '十年', 'じゅうねん', 'jūnen']
+    ];
+
+    const L3_MONTHS = [
+      ['1 月', '一月', 'いちがつ', 'ichigatsu', false], ['2 月', '二月', 'にがつ', 'nigatsu', false],
+      ['3 月', '三月', 'さんがつ', 'sangatsu', false], ['4 月', '四月', 'しがつ', 'shigatsu', true],
+      ['5 月', '五月', 'ごがつ', 'gogatsu', false], ['6 月', '六月', 'ろくがつ', 'rokugatsu', false],
+      ['7 月', '七月', 'しちがつ', 'shichigatsu', true], ['8 月', '八月', 'はちがつ', 'hachigatsu', false],
+      ['9 月', '九月', 'くがつ', 'kugatsu', true], ['10 月', '十月', 'じゅうがつ', 'jūgatsu', false],
+      ['11 月', '十一月', 'じゅういちがつ', 'jūichigatsu', false], ['12 月', '十二月', 'じゅうにがつ', 'jūnigatsu', false]
+    ];
+
+    const L3_DAYS = [
+      ['1日', 'ついたち', true], ['11日', 'じゅういちにち', false], ['21日', 'にじゅういちにち', false],
+      ['2日', 'ふつか', true], ['12日', 'じゅうににち', false], ['22日', 'にじゅうににち', false],
+      ['3日', 'みっか', true], ['13日', 'じゅうさんにち', false], ['23日', 'にじゅうさんにち', false],
+      ['4日', 'よっか', true], ['14日', 'じゅうよっか', true], ['24日', 'にじゅうよっか', true],
+      ['5日', 'いつか', true], ['15日', 'じゅうごにち', false], ['25日', 'にじゅうごにち', false],
+      ['6日', 'むいか', true], ['16日', 'じゅうろくにち', false], ['26日', 'にじゅうろくにち', false],
+      ['7日', 'なのか', true], ['17日', 'じゅうしちにち', false], ['27日', 'にじゅうしちにち', false],
+      ['8日', 'ようか', true], ['18日', 'じゅうはちにち', false], ['28日', 'にじゅうはちにち', false],
+      ['9日', 'ここのか', true], ['19日', 'じゅうくにち', false], ['29日', 'にじゅうくにち', false],
+      ['10日', 'とおか', true], ['20日', 'はつか', true], ['30日', 'さんじゅうにち', false],
+      ['', '', false], ['', '', false], ['31日', 'さんじゅういちにち', false]
+    ];
+
+    const L3_TIME_ROWS = [
+      ['1時 いちじ', '1分 いっぷん', '1秒 いちびょう', true],
+      ['2時 にじ', '2分 にふん', '2秒 にびょう', false],
+      ['3時 さんじ', '3分 さんぷん', '3秒 さんびょう', true],
+      ['4時 よじ', '4分 よんぷん', '4秒 よんびょう', true],
+      ['5時 ごじ', '5分 ごふん', '5秒 ごびょう', false],
+      ['6時 ろくじ', '6分 ろっぷん', '6秒 ろくびょう', true],
+      ['7時 しちじ', '7分 ななふん', '7秒 ななびょう', true],
+      ['8時 はちじ', '8分 はっぷん（はちふん）', '8秒 はちびょう', true],
+      ['9時 くじ', '9分 きゅうふん', '9秒 きゅうびょう', true],
+      ['10時 じゅうじ', '10分 じゅっぷん（じっぷん）', '10秒 じゅうびょう', true]
+    ];
+
+    const L3_ITEMS_COUNT = [
+      ['1 個', '一つ ひとつ', '一個 いっこ'], ['2 個', '二つ ふたつ', '二個 にこ'],
+      ['3 個', '三つ みっつ', '三個 さんこ'], ['4 個', '四つ よっつ', '四個 よんこ'],
+      ['5 個', '五つ いつつ', '五個 ごこ'], ['6 個', '六つ むっつ', '六個 ろっこ'],
+      ['7 個', '七つ ななつ', '七個 ななこ'], ['8 個', '八つ やっつ', '八個 はっこ（はちこ）'],
+      ['9 個', '九つ ここのつ', '九個 きゅうこ'], ['10 個', '十 とお', '十個 じゅっこ（じっこ）']
+    ];
+
+    const L3_PEOPLE_COUNT = [
+      ['1 人', '一人', 'ひとり'], ['2 人', '二人', 'ふたり'],
+      ['3 人', '三人', 'さんにん'], ['4 人', '四人', 'よにん'],
+      ['5 人', '五人', 'ごにん'], ['6 人', '六人', 'ろくにん'],
+      ['7 人', '七人', 'しちにん／ななにん'], ['8 人', '八人', 'はちにん'],
+      ['9 人', '九人', 'きゅうにん／くにん'], ['10 人', '十人', 'じゅうにん']
+    ];
+
+    const L3_COUNTERS_TABLE = [
+      [1, 'いっぽん', 'いちまい', 'いっかい', 'いっさい'],
+      [2, 'にほん', 'にまい', 'にかい', 'にさい'],
+      [3, 'さんぼん', 'さんまい', 'さんかい', 'さんさい'],
+      [4, 'よんほん', 'よんまい', 'よんかい', 'よんさい'],
+      [5, 'ごほん', 'ごまい', 'ごかい', 'ごさい'],
+      [6, 'ろっぽん', 'ろくまい', 'ろっかい', 'ろくさい'],
+      [7, 'ななほん', 'ななまい', 'ななかい', 'ななさい'],
+      [8, 'はっぽん（はちほん）', 'はちまい', 'はっかい（はちかい）', 'はっさい'],
+      [9, 'きゅうほん', 'きゅうまい', 'きゅうかい', 'きゅうさい'],
+      [10, 'じゅっぽん（じっぽん）', 'じゅうまい', 'じゅっかい（じっかい）', 'じゅっさい（じっさい）']
+    ];
+
     const L3_SECTIONS = [
-      {
-        id: 'numbers',
-        title: '數字（1–10000）',
-        desc: '10 以上的數字用「十 (じゅう)」、「百 (ひゃく)」、「千 (せん)」、「万 (まん)」組合。留意 300 (さんびゃく)、600 (ろっぴゃく)、800 (はっぴゃく)、3000 (さんぜん) 的音變！',
-        items: [
-          { jp: '一[いち]', romaji: 'ichi', zh: '1' },
-          { jp: '二[に]', romaji: 'ni', zh: '2' },
-          { jp: '三[さん]', romaji: 'san', zh: '3' },
-          { jp: '四[よん／し]', romaji: 'yon / shi', zh: '4' },
-          { jp: '五[ご]', romaji: 'go', zh: '5' },
-          { jp: '六[ろく]', romaji: 'roku', zh: '6' },
-          { jp: '七[なな／しち]', romaji: 'nana / shichi', zh: '7' },
-          { jp: '八[はち]', romaji: 'hachi', zh: '8' },
-          { jp: '九[きゅう／く]', romaji: 'kyū / ku', zh: '9' },
-          { jp: '十[じゅう]', romaji: 'jū', zh: '10' },
-          { jp: '百[ひゃく]', romaji: 'hyaku', zh: '100' },
-          { jp: '千[せん]', romaji: 'sen', zh: '1,000' },
-          { jp: '一万[いちまん]', romaji: 'ichiman', zh: '10,000' }
-        ]
-      },
-      {
-        id: 'weekdays_dates',
-        title: '星期與日期',
-        desc: '星期以「月・火・水・木・金・土・日 + 曜日 (ようび)」表示；月份為「數字 + 月 (がつ)」。1–10日有特殊訓讀（如 1日 ついたち、2日 ふつか、3日 みっか）。',
-        items: [
-          { jp: '月曜日[げつようび]', romaji: 'getsuyōbi', zh: '星期一' },
-          { jp: '火曜日[かようび]', romaji: 'kayōbi', zh: '星期二' },
-          { jp: '水曜日[すいようび]', romaji: 'suiyōbi', zh: '星期三' },
-          { jp: '木曜日[もくようび]', romaji: 'mokuyōbi', zh: '星期四' },
-          { jp: '金曜日[きんようび]', romaji: 'kinyōbi', zh: '星期五' },
-          { jp: '土曜日[どようび]', romaji: 'doyōbi', zh: '星期六' },
-          { jp: '日曜日[にちようび]', romaji: 'nichiyōbi', zh: '星期日' },
-          { jp: '一日[ついたち]', romaji: 'tsuitachi', zh: '1號（每月一日）' },
-          { jp: '二日[ふつか]', romaji: 'futsuka', zh: '2號' },
-          { jp: '三日[みっか]', romaji: 'mikka', zh: '3號' },
-          { jp: '一月[いちがつ]', romaji: 'ichigatsu', zh: '1月' },
-          { jp: '何曜日[なんようび]', romaji: 'nanyōbi', zh: '星期幾' }
-        ]
-      },
-      {
-        id: 'time_money',
-        title: '時間與金錢',
-        desc: '「～時 (じ)」表幾點、「～分 (ふん／ぷん)」表幾分、「半 (はん)」表半點。金錢以「數字 + 円 (えん)」表示日圓。',
-        items: [
-          { jp: '一時[いちじ]', romaji: 'ichiji', zh: '1點' },
-          { jp: '四時[よじ]', romaji: 'yoji', zh: '4點（注意讀 yoji）' },
-          { jp: '九時[くじ]', romaji: 'kuji', zh: '9點（注意讀 kuji）' },
-          { jp: '三時半[さんじはん]', romaji: 'sanjihan', zh: '3點半' },
-          { jp: '五分[ごふん]', romaji: 'gofun', zh: '5分' },
-          { jp: '十分[じゅっぷん]', romaji: 'juppun', zh: '10分' },
-          { jp: '百円[ひゃくえん]', romaji: 'hyaku-en', zh: '100日圓' },
-          { jp: '千円[せんえん]', romaji: 'sen-en', zh: '1,000日圓' },
-          { jp: '五千円[ごせんえん]', romaji: 'gosen-en', zh: '5,000日圓' },
-          { jp: '一万円[いちまんえん]', romaji: 'ichiman-en', zh: '10,000日圓' }
-        ]
-      },
-      {
-        id: 'counters',
-        title: '常用量詞（助數詞）',
-        desc: '日語會依物品形狀使用不同量詞！萬用「～つ」可用於點餐（1～9個），細長物用「本」、扁平物用「枚」、人數用「人」。',
-        items: [
-          { jp: '一つ[ひとつ]', romaji: 'hitotsu', zh: '1個（萬用量詞）' },
-          { jp: '二つ[ふたつ]', romaji: 'futatsu', zh: '2個（萬用量詞）' },
-          { jp: '三つ[みっつ]', romaji: 'mittsu', zh: '3個（萬用量詞）' },
-          { jp: '一人[ひとり]', romaji: 'hitori', zh: '1個人' },
-          { jp: '二人[ふたり]', romaji: 'futari', zh: '2個人' },
-          { jp: '三人[さんにん]', romaji: 'sannin', zh: '3個人' },
-          { jp: '一本[いっぽん]', romaji: 'ippon', zh: '1支／瓶（細長物）' },
-          { jp: '一枚[いちまい]', romaji: 'ichimai', zh: '1張／片（扁平物）' },
-          { jp: '一杯[いっぱい]', romaji: 'ippai', zh: '1杯／碗（飲料湯麵）' },
-          { jp: '一匹[いっぴき]', romaji: 'ippiki', zh: '1隻（小動物）' }
-        ]
-      }
+      { id: 'numbers', title: '數字 1–10000 與音變' },
+      { id: 'money', title: '金額（〜円）' },
+      { id: 'weekdays_dates', title: '星期・年・月・日期' },
+      { id: 'time', title: '時間（時・分・秒）' },
+      { id: 'counters', title: '個數・人數與量詞' }
     ];
 
     const L3_QUIZ = [
-      { q: '「星期三」的日語是？', opts: ['水曜日[すいようび]', '火曜日[かようび]', '木曜日[もくようび]', '金曜日[きんようび]'], ans: 0 },
-      { q: '「4點」的正確讀音是？', opts: ['よんじ (yonji)', 'よじ (yoji)', 'しじ (shiji)', 'くじ (kuji)'], ans: 1 },
-      { q: '餐廳點餐想說「請給我兩個」，應用哪個量詞？', opts: ['二人[ふたり]', '二枚[にまい]', '二つ[ふたつ]', '二本[にほん]'], ans: 2 },
-      { q: '「1個人」的特殊讀音是？', opts: ['いちにん (ichinin)', 'ひとつ (hitotsu)', 'ひとり (hitori)', 'いっぽん (ippon)'], ans: 2 },
-      { q: '買瓶裝水或雨傘（細長物品）1支，量詞是？', opts: ['一枚[いちまい]', '一本[いっぽん]', '一杯[いっぱい]', '一匹[いっぴき]'], ans: 1 },
-      { q: '「1,000日圓」的日語寫法與讀音是？', opts: ['百円[ひゃくえん]', '千円[せんえん]', '一万円[いちまんえん]', '十円[じゅうえん]'], ans: 1 },
-      { q: '「每月1日（1號）」的特殊訓讀是？', opts: ['いちにち (ichinichi)', 'ふつか (futsuka)', 'ついたち (tsuitachi)', 'みっか (mikka)'], ans: 2 },
-      { q: '「300」在日語中的音變讀法是？', opts: ['さんひゃく', 'さんびゃく', 'さんぴゃく', 'みっひゃく'], ans: 1 }
+      { q: '「600」與「8000」在日語中的正確音變讀法是？', opts: ['ろくひゃく・はちせん', 'ろっぴゃく・はっせん', 'ろっびゃく・はちぜん', 'ろくびゃく・はっぜん'], ans: 1 },
+      { q: '「4 円（4日圓）」的正確讀音是？', opts: ['よんえん (yon-en)', 'しえん (shi-en)', 'よえん (yo-en)', 'よっえん (yo-en)'], ans: 2 },
+      { q: '「4月、7月、9月」的固定正確讀音是？', opts: ['よんがつ・なながつ・きゅうがつ', 'しがつ・しちがつ・くがつ', 'しがつ・なながつ・くがつ', 'よがつ・しちがつ・きゅうがつ'], ans: 1 },
+      { q: '每月「14日」與「20日」的特殊日期讀音是？', opts: ['じゅうよんにち・にじゅうにち', 'じゅうよっか・はつか', 'よっか・はつか', 'じゅうよっか・にじゅっか'], ans: 1 },
+      { q: '房號「305 號房」的零（0）在日語常怎麼念？', opts: ['さんれいご', 'さんゼロご', 'さんまるご', 'さんえんご'], ans: 2 },
+      { q: '「6 分（6分鐘）」與「4 時（4點）」的正確讀音是？', opts: ['ろくふん・よんじ', 'ろっぷん・よじ', 'ろっぷん・しじ', 'ろくぷん・よじ'], ans: 1 },
+      { q: '「3 支筆（3本）」與「20 歲」的正確讀音是？', opts: ['さんほん・にじゅっさい', 'さんぼん・はたち', 'さんぽん・はたち', 'さんぼん・にじゅうさい'], ans: 1 },
+      { q: '餐廳店員問「請問幾位？」時最常說的日語是？', opts: ['何個ですか', '何名様ですか', '何週間ですか', 'おいくつですか'], ans: 1 },
+      { q: '「1 個月（期間）」與「8 週間」的正確讀音是？', opts: ['いちかげつ・はちしゅうかん', 'いっかげつ・はっしゅうかん', 'いちがつ・はっしゅうかん', 'いっかげつ・はちしゅうかん'], ans: 1 },
+      { q: '問對方「現在幾點？」應該說？', opts: ['何日ですか', '何曜日ですか', '今何時ですか', 'いくらですか'], ans: 2 }
     ];
 
     // =========================================================
@@ -913,7 +968,7 @@
     // =========================================================
     const STORAGE_KEY = 'ninja_jp_dojo_v2';
     const DEFAULT_STATE = {
-      activeTab: 'l1',
+      activeTab: 'home',
       selectedKanaId: 'a',
       kanaScriptTab: 'hiragana',
       showTraceGuide: true,
@@ -1025,6 +1080,7 @@
     }
 
     const TABS = [
+      { id: 'home', lv: '首頁', title: '道場總覽' },
       { id: 'l1', lv: 'Lv.1', title: '五十音手寫與小測' },
       { id: 'l2', lv: 'Lv.2', title: '濁拗長促音' },
       { id: 'l3', lv: 'Lv.3', title: '數字日期時間量詞' },
@@ -1063,10 +1119,85 @@
       renderNav();
       const c = document.getElementById('view-container');
       const map = {
-        l1: renderL1, l2: renderL2, l3: renderL3, l4: renderL4,
+        home: renderHome, l1: renderL1, l2: renderL2, l3: renderL3, l4: renderL4,
         l5: renderL5, l6: renderL6, l7: renderL7, l8: renderL8, exam: renderExam
       };
-      (map[state.activeTab] || renderL1)(c);
+      (map[state.activeTab] || renderHome)(c);
+    }
+
+    // =========================================================
+    // HOME: DOJO OVERVIEW & 8-LEVEL ROADMAP
+    // =========================================================
+    function renderHome(c) {
+      const levels = [
+        { id: 'l1', lv: 'Level 1', icon: '✍️', title: '五十音基礎（平假名・片假名）', desc: '46 清音發音講解、語音朗讀、毛筆手寫描紅練習與 4 選 1 隨機互轉小測。', stat: `已掌握 ${state.masteredKana.length} / 46 假名` },
+        { id: 'l2', lv: 'Level 2', icon: '🔊', title: '濁音・半濁音・拗音・長音・促音', desc: '進階假名音變規則講解，並結合 Level 1+2 進行綜合讀音規則 4 選 1 小測。', stat: '進階音變規則' },
+        { id: 'l3', lv: 'Level 3', icon: '🔢', title: '數字・日期・時間・金錢與量詞', desc: '1–10000 速查表、4/7/9 念法、円金額、星期年月日時分秒與常見量詞。', stat: '5 大實用速查表 + 小測' },
+        { id: 'l4', lv: 'Level 4', icon: '🍎', title: '20 大分類日常詞語（300 詞）', desc: '水果、韓食、星座、生肖、顏色、衣服、職業等 20 類圖解＋漢字標音＋整體抽測。', stat: `已學會 ${state.learnedVocab.length} / 300 詞・通關 ${state.l4ClearedCats.length}/20 類` },
+        { id: 'l5', lv: 'Level 5', icon: '💬', title: '日常生活短句與情境對答', desc: '從問候、致謝到日常交流對答，完成後挑戰情境對話 4 選 1 選擇題。', stat: '生活情境實戰' },
+        { id: 'l6', lv: 'Level 6', icon: '🏃', title: '10 組 100 動詞與句型練習', desc: '10 組由淺入深動詞（含圖解與標音），搭配肯定・否定・疑問句型練習。', stat: '100 實用動詞' },
+        { id: 'l7', lv: 'Level 7', icon: '✨', title: '10 組 100 形容詞與句型練習', desc: '10 組い／な形容詞（含圖解與標音），掌握肯定與否定變化規則。', stat: '100 實用形容詞' },
+        { id: 'l8', lv: 'Level 8', icon: '🧩', title: '基本句型訓練（拖拉組句）', desc: '透過拖拉或點擊詞語方塊組出通順的日本旅行對話句子。', stat: `已通關 ${state.l8Cleared.length} / ${L8_SENTENCES.length} 句型` }
+      ];
+
+      c.innerHTML = `
+        <div class="space-y-5">
+          <div class="wood-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h3 class="text-lg sm:text-xl font-black text-[#f6efe2]">道場修煉地圖（Level 1 → Level 8 → 最終綜合測試）</h3>
+              <p class="text-xs text-[#cbbba6] mt-0.5">點擊下方任一關卡立即進入修煉，建議由 Level 1 循序漸進至旅行對話水平</p>
+            </div>
+            <div class="flex gap-2">
+              <button id="home-go-l1" class="px-4 py-2 rounded-xl bg-[#c83e37] text-white font-black text-xs hover:bg-[#b0322c] transition">從 Level 1 開始修煉</button>
+              <button id="home-go-exam" class="px-4 py-2 rounded-xl bg-[#e0a94f] text-[#1f1916] font-black text-xs hover:bg-[#f0ba60] transition">挑戰 30 題綜合測試 →</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${levels.map(l => `
+              <button data-go="${l.id}" class="home-lv-card parchment-card rounded-2xl p-4 text-left hover:border-[#c83e37] transition flex flex-col justify-between gap-3">
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-black px-2 py-0.5 rounded bg-[#c83e37] text-white">${l.lv}</span>
+                    <span class="text-2xl">${l.icon}</span>
+                  </div>
+                  <h4 class="text-sm sm:text-base font-black text-[#1f1916] mt-2">${l.title}</h4>
+                  <p class="text-xs text-[#5a4738] mt-1 leading-relaxed">${l.desc}</p>
+                </div>
+                <div class="pt-2 border-t border-[#d6c3a3] flex items-center justify-between text-[11px] font-bold text-[#8a5a18]">
+                  <span>${l.stat}</span>
+                  <span class="text-[#c83e37]">進入修煉 →</span>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="wood-card rounded-2xl p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="text-base font-black text-[#e0a94f]">忍道最終試煉：30 題隨機綜合評級制度</h4>
+                <p class="text-xs text-[#cbbba6]">完成八重修煉後，挑戰隨機 30 題綜合測試以獲得你的正式忍者稱號！</p>
+              </div>
+              <span class="text-xs font-bold text-[#f6efe2]">目前最佳：${state.bestExamScore !== null ? `${state.bestExamScore} / 30 分（${state.bestExamGrade}）` : '尚未挑戰'}</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs">
+              <div class="p-2.5 rounded-xl bg-[#1a1512] border border-[#fde047]/40"><div class="font-black text-[#fde047]">S 神級忍者</div><div class="text-[#cbbba6] mt-0.5">25–30 分</div></div>
+              <div class="p-2.5 rounded-xl bg-[#1a1512] border border-[#4ade80]/40"><div class="font-black text-[#4ade80]">A 忍術高手</div><div class="text-[#cbbba6] mt-0.5">20–24 分</div></div>
+              <div class="p-2.5 rounded-xl bg-[#1a1512] border border-[#60a5fa]/40"><div class="font-black text-[#60a5fa]">B 忍者亂太郎</div><div class="text-[#cbbba6] mt-0.5">15–19 分</div></div>
+              <div class="p-2.5 rounded-xl bg-[#1a1512] border border-[#fb923c]/40"><div class="font-black text-[#fb923c]">C 忍術練習生</div><div class="text-[#cbbba6] mt-0.5">10–14 分</div></div>
+              <div class="p-2.5 rounded-xl bg-[#1a1512] border border-[#f87171]/40"><div class="font-black text-[#f87171]">D 砍掉重練</div><div class="text-[#cbbba6] mt-0.5">0–9 分</div></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      c.querySelectorAll('.home-lv-card').forEach(b => b.addEventListener('click', () => {
+        state.activeTab = b.dataset.go;
+        saveState();
+        renderApp();
+      }));
+      document.getElementById('home-go-l1').addEventListener('click', () => { state.activeTab = 'l1'; saveState(); renderApp(); });
+      document.getElementById('home-go-exam').addEventListener('click', () => { state.activeTab = 'exam'; saveState(); renderApp(); });
     }
 
     // =========================================================
@@ -1403,35 +1534,242 @@
         renderL3QuizView(c);
         return;
       }
-      const sec = L3_SECTIONS.find(s => s.id === state.l3ActiveSec) || L3_SECTIONS[0];
-      c.innerHTML = `
-        <div class="wood-card rounded-2xl p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 class="text-lg sm:text-xl font-black text-[#f6efe2]">Level 3：數字・日期・星期・時間・金錢與量詞</h3>
-              <p class="text-xs text-[#cbbba6]">點擊各項目可聽日語讀音，掌握生活計數與時間表達</p>
+      const secId = state.l3ActiveSec;
+      let bodyHtml = '';
+
+      if (secId === 'numbers') {
+        bodyHtml = `
+          <div class="space-y-4">
+            <div class="bg-white/85 rounded-xl p-3.5 border border-[#d6c3a3] text-xs sm:text-sm space-y-1.5">
+              <div><strong class="text-[#c83e37]">日文數字 1–10000 速查表：</strong>橫著看是「個、十、百、千、萬」，<span class="px-1.5 py-0.5 rounded bg-[#fee2e2] text-[#b91c1c] font-bold">紅底標色</span>為會發生濁音或促音變化的讀音（點擊任一格可聽日語發音）。</div>
+              <div class="text-xs text-[#5a4738]">組合規則由大到小念：248＝にひゃくよんじゅうはち；2026＝にせんにじゅうろく；15000＝いちまんごせん。<strong>100 和 1000 前面不加「いち」，10000 要說「いちまん」</strong>。</div>
             </div>
-            <button id="l3-start-quiz" class="px-4 py-2 rounded-xl bg-[#e0a94f] text-[#1f1916] font-black text-xs hover:bg-[#f0ba60]">開始 Level 3 小測 →</button>
+            <div class="overflow-x-auto rounded-xl border border-[#c9b38c] bg-white">
+              <table class="w-full text-xs sm:text-sm text-left border-collapse">
+                <thead class="bg-[#241d18] text-[#f6efe2]">
+                  <tr>
+                    <th class="p-2.5">數字</th><th class="p-2.5">個位</th><th class="p-2.5">十</th><th class="p-2.5">百</th><th class="p-2.5">千</th><th class="p-2.5">萬</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#e8dcc6]">
+                  ${L3_MATRIX_ROWS.map(r => `
+                    <tr class="hover:bg-[#fbf5ea]">
+                      <td class="p-2.5 font-black text-[#c83e37]">${r[0]}</td>
+                      <td class="p-2.5"><button data-spk="${r[1].split(' ')[0].split('／')[0]}" class="l3-spk jp-font font-bold hover:underline">${r[1]}</button></td>
+                      <td class="p-2.5"><button data-spk="${r[2].split(' ')[0]}" class="l3-spk jp-font font-bold hover:underline">${r[2]}</button></td>
+                      <td class="p-2.5 ${r[7] ? 'bg-[#fee2e2] text-[#b91c1c]' : ''}"><button data-spk="${r[3].split(' ')[0]}" class="l3-spk jp-font font-bold hover:underline">${r[3]}</button></td>
+                      <td class="p-2.5 ${r[8] ? 'bg-[#fee2e2] text-[#b91c1c]' : ''}"><button data-spk="${r[4].split(' ')[0]}" class="l3-spk jp-font font-bold hover:underline">${r[4]}</button></td>
+                      <td class="p-2.5"><button data-spk="${r[5].split(' ')[0]}" class="l3-spk jp-font font-bold hover:underline">${r[5]}</button></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="bg-white/90 rounded-xl p-4 border border-[#c9b38c] space-y-2.5">
+                <h4 class="font-black text-sm text-[#c83e37]">4、7、9 有兩種念法：什麼時候念哪個？</h4>
+                <p class="text-xs text-[#5a4738]">不確定時多用 <strong>よん、なな、きゅう</strong>（避開「し＝死」、「く＝苦」）。從 1 往上順數常念「いち、に、さん、し、ご、ろく、しち、はち、く、じゅう」；倒數多念「じゅう、きゅう、はち、なな…」。下列固定說法必背：</p>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-xs border-collapse">
+                    <thead class="bg-[#e8dcc6]"><tr><th class="p-2 text-left">情境</th><th class="p-2 text-left">4</th><th class="p-2 text-left">7</th><th class="p-2 text-left">9</th></tr></thead>
+                    <tbody class="divide-y divide-[#e8dcc6]">
+                      ${L3_479_TABLE.map(row => `
+                        <tr><td class="p-2 font-bold">${row[0]}</td><td class="p-2 jp-font">${row[1]}</td><td class="p-2 jp-font">${row[2]}</td><td class="p-2 jp-font">${row[3]}</td></tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="bg-white/90 rounded-xl p-4 border border-[#c9b38c] space-y-2 text-xs leading-relaxed">
+                <h4 class="font-black text-sm text-[#c83e37]">百、千、萬音變 5 條規則 & 零的 3 種念法</h4>
+                <ul class="list-disc pl-4 space-y-1 text-[#4a3a2f]">
+                  <li><strong>3 遇百、千變濁音</strong>：300 さんびゃく、3000 さんぜん（幾百/幾千：なんびゃく、なんぜん）。</li>
+                  <li><strong>6、8 遇百促音化</strong>：600 ろっぴゃく、800 はっぴゃく。</li>
+                  <li><strong>8 遇千促音化</strong>：8000 はっせん（6000 照常念 ろくせん）。</li>
+                  <li><strong>萬、億要加「いち」，百、千不用</strong>：10000 いちまん、1億 いちおく；100 ひゃく、1000 せん。</li>
+                  <li><strong>1 兆、10 兆促音化</strong>：いっちょう、じゅっちょう。</li>
+                  <li><strong>零（0）三種念法</strong>：一般數字念 <strong>れい</strong>；電話號碼念 <strong>ゼロ</strong>；房號/車牌/公車路線常念 <strong>まる</strong>（例 305號房：さんまるご）。</li>
+                </ul>
+              </div>
+            </div>
           </div>
-          <div class="flex flex-wrap gap-2">
-            ${L3_SECTIONS.map(s => `<button data-sid="${s.id}" class="l3-sec-btn px-3 py-1.5 rounded-xl text-xs font-bold border ${state.l3ActiveSec === s.id ? 'bg-[#c83e37] border-[#e0a94f] text-white' : 'bg-[#1e1814] border-[#4a3a2f] text-[#cbbba6]'}">${s.title}</button>`).join('')}
-          </div>
-          <div class="parchment-card rounded-2xl p-5 space-y-4">
-            <p class="text-xs sm:text-sm text-[#4a3a2f] bg-white/75 p-3 rounded-xl border border-[#d6c3a3]">${sec.desc}</p>
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-              ${sec.items.map(it => `
-                <button data-spk="${plainJp(it.jp)}" class="l3-spk-btn p-3 rounded-xl bg-white border border-[#d6c3a3] hover:border-[#c83e37] text-left transition">
-                  <div class="jp-font text-lg font-black text-[#1f1916]">${fmtRuby(it.jp)}</div>
-                  <div class="text-xs font-bold text-[#c83e37]">${it.romaji}</div>
-                  <div class="text-xs font-bold text-[#4a3a2f] mt-1">${it.zh}</div>
+        `;
+      } else if (secId === 'money') {
+        bodyHtml = `
+          <div class="space-y-4">
+            <div class="bg-white/85 rounded-xl p-3.5 border border-[#d6c3a3] text-xs sm:text-sm">
+              <strong class="text-[#c83e37]">金額怎麼念：〜円（えん）</strong>｜日圓寫作「円」，念作 えん。音變規則與數字相同，唯獨 <strong>4 円要念「よえん」</strong>（不念 よんえん）！問價錢：<button data-spk="いくらですか" class="l3-spk px-2 py-0.5 rounded bg-[#1f1916] text-white text-xs font-bold">🔊 いくらですか。（多少錢？）</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              ${L3_MONEY_ROWS.map(m => `
+                <button data-spk="${m[2]}" class="l3-spk p-3.5 rounded-xl border text-left transition ${m[4] ? 'bg-[#fff1f2] border-[#fda4af]' : 'bg-white border-[#d6c3a3]'} hover:border-[#c83e37]">
+                  <div class="flex justify-between items-center">
+                    <span class="font-black text-base text-[#1f1916]">${m[0]}（${m[1]}）</span>
+                    <span class="text-xs">🔊</span>
+                  </div>
+                  <div class="jp-font text-base font-black text-[#c83e37] mt-0.5">${m[2]}</div>
+                  <div class="text-[11px] text-[#5a4738] mt-0.5">${m[3]}</div>
                 </button>
               `).join('')}
             </div>
           </div>
+        `;
+      } else if (secId === 'weekdays_dates') {
+        bodyHtml = `
+          <div class="space-y-5">
+            <div>
+              <h4 class="font-black text-sm text-[#c83e37] mb-2">1. 日文星期（七曜 + 曜日 ようび）與「〜週間」</h4>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                ${L3_WEEKDAYS.map(w => `
+                  <button data-spk="${w[2]}" class="l3-spk p-3 rounded-xl bg-white border border-[#d6c3a3] hover:border-[#c83e37] text-left">
+                    <div class="text-xs text-[#6b5444] font-bold">${w[0]}</div>
+                    <div class="jp-font font-black text-base text-[#1f1916]">${w[1]}</div>
+                    <div class="text-xs text-[#c83e37] font-bold">${w[2]} (${w[3]})</div>
+                  </button>
+                `).join('')}
+              </div>
+              <p class="text-xs text-[#4a3a2f] mt-2 bg-white/75 p-2.5 rounded-lg border border-[#d6c3a3]"><strong>幾個星期（〜週間）：</strong>1週間 いっしゅうかん、4週間 よんしゅうかん、8週間 はっしゅうかん、10週間 じゅっしゅうかん。問法：何週間ですか（なんしゅうかんですか）。</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div>
+                <h4 class="font-black text-sm text-[#c83e37] mb-2">2. 日文年份（〜年 ねん｜4年念 よねん）</h4>
+                <div class="grid grid-cols-2 gap-2">
+                  ${L3_YEARS.map(y => `
+                    <button data-spk="${y[2].split('（')[0].split('／')[0]}" class="l3-spk p-2.5 rounded-xl bg-white border border-[#d6c3a3] text-left text-xs">
+                      <span class="font-black">${y[0]}（${y[1]}）</span> → <span class="text-[#c83e37] font-bold jp-font">${y[2]}</span>
+                    </button>
+                  `).join('')}
+                </div>
+                <p class="text-[11px] text-[#5a4738] mt-1.5">2026 年念「にせんにじゅうろくねん」（令和 8 年 れいわはちねん）；幾年：何年ですか（なんねんですか）；期間：5年間 ごねんかん。</p>
+              </div>
+              <div>
+                <h4 class="font-black text-sm text-[#c83e37] mb-2">3. 日文月份（〜月 がつ｜4,7,9月固定念法）</h4>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  ${L3_MONTHS.map(m => `
+                    <button data-spk="${m[2]}" class="l3-spk p-2 rounded-xl border text-left text-xs ${m[4] ? 'bg-[#fff1f2] border-[#fda4af]' : 'bg-white border-[#d6c3a3]'}">
+                      <div class="font-black">${m[0]} ${m[1]}</div>
+                      <div class="text-[#c83e37] font-bold jp-font">${m[2]}</div>
+                    </button>
+                  `).join('')}
+                </div>
+                <p class="text-[11px] text-[#5a4738] mt-1.5">幾個月（〜か月）：1か月 いっかげつ、6か月 ろっかげつ、8か月 はっかげつ、10か月 じゅっかげつ。問法：何か月ですか。</p>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="font-black text-sm text-[#c83e37] mb-2">4. 日文日期 1–31 號（紅底為特殊訓讀，必背！）</h4>
+              <div class="grid grid-cols-3 gap-2">
+                ${L3_DAYS.map(d => d[0] ? `
+                  <button data-spk="${d[1]}" class="l3-spk p-2 rounded-lg border text-left text-xs ${d[2] ? 'bg-[#fff1f2] border-[#fda4af]' : 'bg-white border-[#d6c3a3]'}">
+                    <span class="font-black text-[#1f1916]">${d[0]}</span> <span class="jp-font font-bold text-[#c83e37]">${d[1]}</span>
+                  </button>
+                ` : '<div></div>').join('')}
+              </div>
+              <p class="text-xs text-[#4a3a2f] mt-2 bg-white/75 p-2.5 rounded-lg border border-[#d6c3a3]">注意：「1日」當日期（1號）念 <strong>ついたち</strong>；當「一天」念 <strong>いちにち</strong>。問日期：何日ですか（なんにちですか）；問何時：いつですか。</p>
+            </div>
+          </div>
+        `;
+      } else if (secId === 'time') {
+        bodyHtml = `
+          <div class="space-y-4">
+            <div class="bg-white/85 rounded-xl p-3.5 border border-[#d6c3a3] text-xs sm:text-sm">
+              <strong class="text-[#c83e37]">時間念法（時・分・秒）：</strong>4時 よじ、7時 しちじ、9時 くじ；分鐘遇到 <strong>1, 3, 4, 6, 8, 10 會變成 ぷん</strong>。半點加「半（はん）」（例 6時半 ろくじはん）；小時期間加「間」（5時間 ごじかん）。問現在幾點：<button data-spk="今何時ですか" class="l3-spk px-2 py-0.5 rounded bg-[#1f1916] text-white text-xs font-bold">🔊 今何時ですか</button>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-[#c9b38c] bg-white">
+              <table class="w-full text-xs sm:text-sm border-collapse">
+                <thead class="bg-[#241d18] text-[#f6efe2]">
+                  <tr><th class="p-2.5 text-left">時（〜じ）</th><th class="p-2.5 text-left">分（〜ふん／ぷん）</th><th class="p-2.5 text-left">秒（〜びょう）</th></tr>
+                </thead>
+                <tbody class="divide-y divide-[#e8dcc6]">
+                  ${L3_TIME_ROWS.map(r => `
+                    <tr class="hover:bg-[#fbf5ea]">
+                      <td class="p-2.5"><button data-spk="${r[0].split(' ')[1]}" class="l3-spk jp-font font-bold hover:underline">${r[0]}</button></td>
+                      <td class="p-2.5 ${r[3] ? 'bg-[#fff1f2] text-[#b91c1c]' : ''}"><button data-spk="${r[1].split(' ')[1].split('（')[0]}" class="l3-spk jp-font font-bold hover:underline">${r[1]}</button></td>
+                      <td class="p-2.5"><button data-spk="${r[2].split(' ')[1]}" class="l3-spk jp-font font-bold hover:underline">${r[2]}</button></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else {
+        bodyHtml = `
+          <div class="space-y-5">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="bg-white/90 rounded-xl p-4 border border-[#c9b38c] space-y-2">
+                <h4 class="font-black text-sm text-[#c83e37]">物品個數：訓讀（ひとつ〜とお）＋ 〜個</h4>
+                <div class="grid grid-cols-2 gap-1.5 text-xs">
+                  ${L3_ITEMS_COUNT.map(it => `
+                    <div class="p-2 rounded-lg bg-[#fbf5ea] border border-[#e8dcc6]">
+                      <div class="font-black">${it[0]}</div>
+                      <button data-spk="${it[1].split(' ')[1]}" class="l3-spk text-[#c83e37] font-bold block hover:underline">🔊 ${it[1]}</button>
+                      <button data-spk="${it[2].split(' ')[1].split('（')[0]}" class="l3-spk text-[#4a3a2f] font-bold block hover:underline">🔊 ${it[2]}</button>
+                    </div>
+                  `).join('')}
+                </div>
+                <p class="text-[11px] text-[#5a4738]">問法：いくつですか／何個ですか（なんこ）。注意：「おいくつですか」是禮貌問「您幾歲」。</p>
+              </div>
+
+              <div class="bg-white/90 rounded-xl p-4 border border-[#c9b38c] space-y-2">
+                <h4 class="font-black text-sm text-[#c83e37]">人數：〜人（ひとり、ふたり、さんにん…）</h4>
+                <div class="grid grid-cols-2 gap-1.5 text-xs">
+                  ${L3_PEOPLE_COUNT.map(p => `
+                    <button data-spk="${p[2].split('／')[0]}" class="l3-spk p-2 rounded-lg bg-[#fbf5ea] border border-[#e8dcc6] text-left hover:border-[#c83e37]">
+                      <span class="font-black">${p[0]}（${p[1]}）</span> → <span class="text-[#c83e37] font-bold jp-font">${p[2]}</span>
+                    </button>
+                  `).join('')}
+                </div>
+                <p class="text-[11px] text-[#5a4738]">問幾位：何人ですか（なんにんですか）／何名様ですか（なんめいさまですか，餐廳常用）。</p>
+              </div>
+            </div>
+
+            <div class="bg-white/90 rounded-xl p-4 border border-[#c9b38c] space-y-2">
+              <h4 class="font-black text-sm text-[#c83e37]">常見量詞：本（細長物）、枚（扁平物）、回（次數）、歳（年齡）</h4>
+              <p class="text-xs text-[#5a4738]">本、回、歳遇到 1, 6, 8, 10 會促音化；本遇到 3 變 <strong>さんぼん</strong>；<strong>20 歲專屬念法為「二十歳（はたち）」</strong>！</p>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs border-collapse">
+                  <thead class="bg-[#241d18] text-[#f6efe2]">
+                    <tr><th class="p-2 text-left">數字</th><th class="p-2 text-left">〜本（支、瓶）</th><th class="p-2 text-left">〜枚（張、件）</th><th class="p-2 text-left">〜回（次）</th><th class="p-2 text-left">〜歳（歲）</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#e8dcc6]">
+                    ${L3_COUNTERS_TABLE.map(r => `
+                      <tr class="hover:bg-[#fbf5ea]">
+                        <td class="p-2 font-black text-[#c83e37]">${r[0]}</td>
+                        <td class="p-2 jp-font font-bold"><button data-spk="${r[1].split('（')[0]}" class="l3-spk hover:underline">${r[1]}</button></td>
+                        <td class="p-2 jp-font font-bold"><button data-spk="${r[2]}" class="l3-spk hover:underline">${r[2]}</button></td>
+                        <td class="p-2 jp-font font-bold"><button data-spk="${r[3].split('（')[0]}" class="l3-spk hover:underline">${r[3]}</button></td>
+                        <td class="p-2 jp-font font-bold"><button data-spk="${r[4].split('（')[0]}" class="l3-spk hover:underline">${r[4]}</button></td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      c.innerHTML = `
+        <div class="wood-card rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg sm:text-xl font-black text-[#f6efe2]">Level 3：數字・金額・日期時間與常見量詞完全攻略</h3>
+              <p class="text-xs text-[#cbbba6]">點擊任一項目即可聽日語發音，掌握音變規律後挑戰 10 題小測！</p>
+            </div>
+            <button id="l3-start-quiz" class="px-4 py-2 rounded-xl bg-[#e0a94f] text-[#1f1916] font-black text-xs hover:bg-[#f0ba60]">開始 Level 3 小測 (10題) →</button>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${L3_SECTIONS.map(s => `<button data-sid="${s.id}" class="l3-sec-btn px-3 py-1.5 rounded-xl text-xs font-bold border ${state.l3ActiveSec === s.id ? 'bg-[#c83e37] border-[#e0a94f] text-white' : 'bg-[#1e1814] border-[#4a3a2f] text-[#cbbba6]'}">${s.title}</button>`).join('')}
+          </div>
+          <div class="parchment-card rounded-2xl p-4 sm:p-5">${bodyHtml}</div>
         </div>
       `;
       c.querySelectorAll('.l3-sec-btn').forEach(b => b.addEventListener('click', () => { state.l3ActiveSec = b.dataset.sid; saveState(); renderL3(c); }));
-      c.querySelectorAll('.l3-spk-btn').forEach(b => b.addEventListener('click', () => speakJapanese(b.dataset.spk)));
+      c.querySelectorAll('.l3-spk').forEach(b => b.addEventListener('click', () => speakJapanese(b.dataset.spk)));
       document.getElementById('l3-start-quiz').addEventListener('click', () => { l3Quiz = { active: true, idx: 0, score: 0, answered: false, sel: null }; renderL3(c); });
     }
 
@@ -2206,7 +2544,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
       renderApp();
-      document.getElementById('logo-btn').addEventListener('click', () => { state.activeTab = 'l1'; saveState(); renderApp(); });
+      document.getElementById('logo-btn').addEventListener('click', () => { state.activeTab = 'home'; saveState(); renderApp(); });
       const modal = document.getElementById('confirm-modal');
       document.getElementById('reset-progress-btn').addEventListener('click', () => { modal.classList.remove('hidden'); modal.classList.add('flex'); });
       document.getElementById('confirm-cancel').addEventListener('click', () => { modal.classList.add('hidden'); modal.classList.remove('flex'); });
@@ -2219,5 +2557,8 @@
       });
     });
   </script>
+</body>
+</html>
+
 </body>
 </html>
